@@ -1,0 +1,27 @@
+.sidebar-dark-light{
+        background:#0e1931 !important;
+      }
+/* En tu archivo paciente.css */
+html, body {
+    background-color: rgb(220, 220, 220) !important;
+}
+
+body {
+    background-color: rgba(255, 255, 255, 0.558) !important;
+}
+
+.content-wrapper {
+    background-color: rgba(255, 255, 255, 0.537) !important;
+}
+/* Estilos base con la paleta proporcionada */
+:root {
+    --color-primario: #334a81;
+    --color-secundario: #1f3156;
+    --color-acento: #6c757d;
+    --color-texto: #2c3e50;
+    --color-fondo: #f8f9fa;
+    --color-exito: #27b949;
+    --color-error: #e83345;
+    --color-advertencia: #ffc107;
+}
+

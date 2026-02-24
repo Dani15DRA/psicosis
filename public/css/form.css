@@ -1,0 +1,404 @@
+/* form.css - Estilos unificados para formularios clínicos */
+
+/* ===== VARIABLES Y ESTILOS BASE ===== */
+:root {
+    --color-primario: #1f3156;
+    --color-secundario: #2c3e50;
+    --color-exito: #27ae60;
+    --color-error: #e74c3c;
+    --color-advertencia: #f39c12;
+    --color-info: #3498db;
+    --color-gris-claro: #f8f9fa;
+    --color-gris-medio: #e9ecef;
+    --color-gris-oscuro: #6c757d;
+}
+
+/* ===== CAMPOS DE FORMULARIO ===== */
+.form-label {
+    font-weight: 600;
+    color: var(--color-secundario);
+    margin-bottom: 0.5rem;
+}
+
+.form-control, .form-select {
+    border: 1px solid var(--color-gris-medio);
+    border-radius: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    color: var(--color-secundario);
+    transition: all 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 0.2rem rgba(31, 49, 86, 0.25);
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: var(--color-gris-oscuro);
+    opacity: 0.7;
+}
+
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+
+
+/* Mejorar los labels */
+.form-group label {
+    font-weight: 500;
+    color: var(--color-secundario);
+    margin-bottom: 0.5rem;
+}
+
+.form-group label.text-primary {
+    color: var(--color-primario) !important;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+}
+
+.form-group label.text-primary i {
+    color: var(--color-primario);
+    margin-right: 8px;
+    width: 20px;
+    text-align: center;
+}
+
+.text-primary {
+    color: var(--color-primario) !important;
+}
+
+
+/* ===== BOTONES DE OPCIÓN (RADIO BUTTONS) ===== */
+.btn-group-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Oculta el input radio original */
+.btn-group-toggle input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Estilo para las etiquetas que actúan como botones */
+.btn-group-toggle .btn-radio {
+    min-width: 120px;
+    padding: 0.6rem 1rem;
+    border: 1.5px solid #d1d5db;
+    color: #4b5563;
+    background-color: #f9fafb;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    display: inline-block;
+    position: relative;
+}
+
+.btn-group-toggle .btn-radio:hover {
+    border-color: #9ca3af;
+    background-color: #ffffff;
+    color: #1f2937;
+}
+
+/* Estado activo cuando el radio está seleccionado */
+.btn-group-toggle input[type="radio"]:checked + .btn-radio,
+.btn-group-toggle .btn-radio.selected {
+    border-color: #1f3156 !important;
+    background-color: rgba(31, 49, 86, 0.1) !important;
+    color: #1f3156 !important;
+    font-weight: 600 !important;
+    box-shadow: 0 0 0 1px #1f3156 !important;
+}
+
+/* Opcional: Para cuando el input está enfocado (accesibilidad) */
+.btn-group-toggle input[type="radio"]:focus + .btn-radio {
+    outline: 2px solid #1f3156;
+    outline-offset: 2px;
+}
+
+/* Versión alternativa con íconos */
+.btn-group-toggle .btn-radio i {
+    margin-right: 6px;
+    font-size: 1rem;
+}
+
+/* Responsive para botones radio */
+@media (max-width: 768px) {
+    .btn-group-toggle .btn-radio {
+        min-width: 100px;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+    }
+    
+    .btn-group-toggle .btn-radio i {
+        margin-right: 4px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ===== EDITOR RICO (QUILL) ===== */
+.ql-editor {
+    min-height: 200px;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.ql-toolbar.ql-snow {
+    border-color: var(--color-gris-medio);
+    border-radius: 0.375rem 0.375rem 0 0;
+}
+
+.ql-container.ql-snow {
+    border-color: var(--color-gris-medio);
+    border-radius: 0 0 0.375rem 0.375rem;
+}
+
+.ql-snow .ql-picker {
+    color: var(--color-secundario);
+}
+
+.ql-snow .ql-stroke {
+    stroke: var(--color-secundario);
+}
+
+.ql-snow .ql-fill {
+    fill: var(--color-secundario);
+}
+
+/* ===== BOTONES DE ACCIÓN ===== */
+.btn {
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    border-radius: 0.375rem;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--color-primario);
+    border-color: var(--color-primario);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--color-secundario);
+    border-color: var(--color-secundario);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(31, 49, 86, 0.15);
+}
+
+.btn-outline-secondary {
+    color: var(--color-gris-oscuro);
+    border-color: var(--color-gris-medio);
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--color-gris-medio);
+    border-color: var(--color-gris-oscuro);
+    color: var(--color-secundario);
+}
+
+/* ===== ESTADOS DE VALIDACIÓN ===== */
+.form-control.is-invalid {
+    border-color: var(--color-error);
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 0.2rem rgba(231, 76, 60, 0.25);
+}
+
+.invalid-feedback {
+    color: var(--color-error);
+    font-size: 0.875rem;
+}
+
+/* ===== DISEÑO RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .btn-group-toggle {
+        flex-direction: column;
+    }
+    
+    .btn-group-toggle .btn {
+        min-width: 100%;
+        margin-bottom: 0.25rem;
+    }
+    
+    .form-control, .form-select {
+        font-size: 0.9rem;
+    }
+    
+    .ql-editor {
+        min-height: 150px;
+    }
+}
+
+/* ===== TARJETAS Y ENCABEZADOS ===== */
+.card {
+    border: none;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: white;
+}
+.card-form {
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: white;
+    padding-right:35px;
+}
+.card-header {
+    background-color: var(--color-primario);
+    color: white;
+    border-bottom: 1px solid var(--color-gris-medio);
+    border-radius: 0.5rem 0.5rem 0 0 !important;
+}
+
+
+/* ===== BADGES ===== */
+.badge-info {
+    background-color: rgba(31, 49, 86, 0.1);
+    color: var(--color-primario);
+    font-weight: 500;
+}
+
+
+/* Mejorar las cajas de información del paciente */
+.bg-light {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef) ;
+    border: 1px solid rgba(64, 92, 156, 0.1) !important;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.bg-light::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--color-primario), var(--color-secundario));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.bg-light:hover::before {
+    opacity: 1;
+}
+
+.bg-light:hover {
+    background: linear-gradient(135deg, #e9ecef, #dee2e6) !important;
+    border-color: var(--color-primario) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Tarjetas y contenedores */
+.card {
+    border: none;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: white;
+}
+
+.card-header {
+    background-color: var(--color-primario);
+    color: white;
+    border-bottom: none;
+    padding: 1rem 1.5rem;
+    font-weight: 500;
+}
+
+.card-header.bg-primary {
+    background-color: var(--color-primario) !important;
+}
+
+.card-header h3 {
+    color: white !important;
+    margin: 0;
+    font-weight: 600;
+}
+
+.card-header h3 i {
+    margin-right: 10px;
+    opacity: 0.9;
+}
+
+
+/* ===== NAV PILLS PRINCIPALES ===== */
+.nav-pills2 {
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    background-color: white;
+
+}
+
+.nav-pills2  .nav-link2 {
+    border: none;
+    color: var(--color-acento);
+    font-weight: 500;
+    padding: 0.8rem 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    margin-bottom: -1px;
+}
+
+.nav-pills2  .nav-link2:hover {
+    background-color: rgba(31, 49, 86, 0.1);
+    color: var(--color-primario);
+    border-color: rgba(31, 49, 86, 0.2);
+}
+
+.nav-pills2  .nav-link2.active {
+    color: var(--color-primario);
+    background-color: white;
+    font-weight: 600;
+    border-bottom: 3px solid var(--color-primario);
+
+}
+
+.nav-pills2  .nav-link2 i {
+    margin-right: 8px;
+    font-size: 1.1rem;
+}
+
+/* Responsive para nav-pills2  */
+@media (max-width: 768px) {
+    .nav-pills2  .nav-link2 {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+        margin-right: 0.25rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .nav-pills2  {
+        flex-wrap: wrap;
+    }
+}
+
+.tab-titulo {
+    padding: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-primario);
+    border-bottom: 0.5px solid rgba(117, 117, 117, 0.34);
+}
+
+

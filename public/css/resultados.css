@@ -1,0 +1,86 @@
+/* Estilos adicionales para mejorar la apariencia */
+#medicamentos-container .table th,
+#laboratorios-container .table th,
+#estudios-container .table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+#medicamentos-container .table td,
+#laboratorios-container .table td,
+#estudios-container .table td {
+    vertical-align: middle;
+}
+
+#medicamentos-container input[type="text"],
+#laboratorios-container input[type="text"],
+#estudios-container input[type="text"] {
+    min-height: 38px;
+}
+
+#medicamentos-container textarea,
+#laboratorios-container textarea,
+#estudios-container textarea {
+    resize: vertical;
+    min-height: 38px;
+}
+
+/* Estilos para la tabla con scroll horizontal */
+.horizontal-scroll {
+    overflow-x: auto;
+    max-height: 70vh;
+    position: relative;
+}
+
+.sticky-header th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #f8f9fa;
+}
+
+.sticky-column {
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    background-color: white;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sticky-date-header {
+    z-index: 9; /* Un z-index menor que el de sticky-column pero mayor que las celdas normales */
+}
+
+.resultado-badge {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100px;
+    display: inline-block;
+}
+
+.medicamento-name,
+.laboratorio-name,
+.estudio-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+}
+
+/* Mejora visual para tooltips */
+.tooltip {
+    font-size: 0.875rem;
+}
+
+/* Mejorar visualización en dispositivos móviles */
+@media (max-width: 768px) {
+    .horizontal-scroll {
+        font-size: 0.8rem;
+    }
+    
+    .resultado-badge {
+        font-size: 0.7rem;
+        max-width: 80px;
+    }
+}

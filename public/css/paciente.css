@@ -1,0 +1,81 @@
+/* ESTILOS PARA PAGINACIÓN */
+.pagination {
+    display: flex;
+    padding-left: 0;
+    list-style: none;
+    border-radius: 0.25rem;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.page-link {
+    position: relative;
+    display: block;
+    padding: 0.5rem 0.8rem;
+    line-height: 1.25;
+    color: #4a5568;
+    background-color: #fff;
+    border: 1px solid #e2e8f0;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.page-link:hover {
+    z-index: 2;
+    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(102, 126, 234, 0.2);
+}
+
+.page-item.active .page-link {
+    z-index: 3;
+    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+    box-shadow: 0 3px 6px rgba(102, 126, 234, 0.25);
+}
+
+.page-item.disabled .page-link {
+    color: #a0aec0;
+    pointer-events: none;
+    background-color: #f7fafc;
+    border-color: #e2e8f0;
+}
+
+.page-link:focus {
+    z-index: 3;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+/* Asegurar que los elementos de paginación no sean demasiado grandes */
+.page-item {
+    margin: 0;
+}
+
+/* Para pantallas pequeñas */
+@media (max-width: 768px) {
+    .pagination {
+        justify-content: center;
+        gap: 2px;
+    }
+    
+    .page-link {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.8rem;
+        min-width: 36px;
+    }
+}
+
+/* Estilos adicionales para la tabla si los necesitas */
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(248, 250, 252, 0.5);
+}
+
+.table-striped tbody tr:hover {
+    background-color: #f7fafc !important;
+}
